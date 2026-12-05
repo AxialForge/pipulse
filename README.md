@@ -1,9 +1,12 @@
 # PiPulse
 
-**Watch a handful of Raspberry Pis from one dashboard, and stop any one program from starving
-a Pi of CPU or memory.**
+<img src="docs/images/icon.png" width="96" align="right" alt="PiPulse icon">
 
-![The Pis page: a row of tiles per Pi](docs/screenshots/pis.png)
+PiPulse lets you **watch a handful of Raspberry Pis from one dashboard**, and stops any one program from starving a Pi of CPU or memory.
+
+**[Website](https://axialforge.github.io/pipulse/)** · **[Download the latest version](https://github.com/AxialForge/pipulse/releases/latest)** · [Releases](https://github.com/AxialForge/pipulse/releases) · [How it works](docs/HOW-IT-WORKS.md)
+
+![A Pi's overview page](docs/images/pi-overview.png)
 
 PiPulse is two small programs:
 
@@ -18,10 +21,6 @@ Both are plain Python 3 standard library: no pip, no Docker, no cloud, nothing t
 Raspberry Pi OS Lite already has everything they need. The dashboard is a
 [Bracket](https://github.com/AxialForge/bracket) app, the same frame as MediaLedger and
 Linewatch.
-
-**How it all fits together, in detail: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).**
-
----
 
 ## A tour
 
