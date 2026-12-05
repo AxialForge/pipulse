@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiPulse: watch your Raspberry Pis from one dashboard</title>
+<meta name="description" content="PiPulse is a free, open-source monitor for a handful of Raspberry Pis: one dashboard for health, history and alerts, plus service limits that stop any one program from starving a Pi. Standard-library Python, no cloud.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">PiPulse</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/pipulse">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Watch every Pi. Keep any one program in check.</h1>
+      <p class="lede">PiPulse watches a handful of Raspberry Pis from one dashboard: health, CPU, memory, temperature, disk and link latency, with history and alerts. And it can stop any one program from starving a Pi of CPU or memory, using limits systemd enforces.</p>
+      <div class="cta">
+        <a class="btn pri" href="#install">Install the hub</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · Raspberry Pi OS · plain Python 3 · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="heroicon" src="images/hero-icon.png" alt="PiPulse icon">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>One dashboard for the whole fleet</h2>
+    <div class="feature">
+  <div class="text">
+    <h3>Every Pi at a glance, one in depth</h3>
+    <p>The Pis page shows a row of tiles per Pi: health, CPU, memory, temperature, disk and link latency, refreshed every 5 seconds. A red or amber edge marks anything that needs attention. Alerts only fire after a problem has lasted a while (60 s by default), so a short spike never pages you.</p><p>Each Pi has its own page with power and throttling, SD-card writes, waiting OS updates and five tabs: Overview, History, Services, Processes and Events.</p>
+  </div>
+  <img class="shot" src="images/pi-overview.png" alt="A Pi&#x27;s overview page" loading="lazy">
+</div>
+<div class="grid g3">
+<div class="card"><h3>Limit</h3><p>Cap a service's CPU (in cores), memory or priority. systemd enforces it, it survives reboots and doesn't change the program. Past the memory cap, systemd restarts that service instead of the whole Pi freezing.</p></div>
+<div class="card"><h3>Watch and auto-restart</h3><p>Get an alert when a service stops. With auto-restart, the hub restarts it at most 3 times an hour, then tells you it gave up.</p></div>
+<div class="card"><h3>Guard rules</h3><p>"Any service above 150% CPU for 5 minutes gets capped at 1 core." They never touch SSH, systemd's core services or PiPulse.</p></div>
+<div class="card"><h3>History</h3><p>Charts from 1 hour to 1 year: full detail for a week, hourly averages for a year, everything older in the NAS archive.</p></div>
+<div class="card"><h3>Actions from the dashboard</h3><p>Install OS updates, reboot, shut down, renice a busy process, restart a service.</p></div>
+<div class="card"><h3>Events</h3><p>Alerts raised and cleared, actions and their results, reboots nobody asked for, sign-ins and settings changes, filterable and searchable.</p></div>
+</div>
+<div class="feature flip">
+  <div class="text">
+    <h3>Every term explained</h3>
+    <p>Words like <em>load average</em>, <em>swap</em>, <em>throttling</em> or <em>CPU cap</em> have a dotted underline. Hover for a one-line meaning, or click for a panel: what it is, what healthy looks like, what to do if it isn't, and related terms.</p>
+  </div>
+  <img class="shot" src="images/glossary.png" alt="The glossary panel" loading="lazy">
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>Two small programs</h2>
+    <p class="lede">Both are plain Python 3 standard library: no pip, no Docker, no cloud, nothing to compile. Raspberry Pi OS Lite already has everything they need.</p>
+    <div class="grid g2">
+<div class="card"><h3>PiPulse Hub</h3><p>Lives on one Pi. Serves the dashboard and keeps the history, settings, alerts and event log. Mirrors and backs up to your NAS, and monitors its own Pi too.</p></div>
+<div class="card"><h3>PiPulse Client</h3><p>Goes on every Pi you want to watch. Reports every few seconds over an encrypted link and carries out what you ask: limits, restarts, OS updates, reboots.</p></div>
+<div class="card"><h3>The monitor can't be the problem</h3><p>The client is capped at 10% CPU and 48 MB of RAM (it uses about 25 MB), and buffers samples to spare the SD card.</p></div>
+<div class="card"><h3>Pis never listen</h3><p>All traffic goes from client to hub. The hub makes its own certificate and each client pins its fingerprint at install, so the hub can't be impersonated.</p></div>
+<div class="card"><h3>Bracket dashboard</h3><p>Admin and standard accounts, lockout, LAN-only access, the password asked again for reboots and settings, and an audit log.</p></div>
+<div class="card"><h3>NAS mirror and backups</h3><p>An hourly database mirror, daily archives of older history, and nightly backups of the database and hub certificate. The live database never lives on the NAS.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install</h2>
+    <div class="grid g2">
+<div>
+<h3>The hub</h3>
+<p>On the Pi that will be the hub:</p>
+<pre><code>curl -fsSL https://github.com/AxialForge/pipulse/releases/latest/download/install-hub.sh | sudo sh</code></pre>
+<p>It installs the hub (dashboard on port <strong>8750</strong>, encrypted client link on <strong>8751</strong>) and a client for the hub Pi itself, offers to create the admin account and connect the NAS, and prints the dashboard address.</p>
+<p>For a name like <code>https://pipulse.home</code>, put Caddy in front of port 8750. The client link stays direct.</p>
+</div>
+<div>
+<h3>More Pis</h3>
+<p>In the dashboard, <strong>Add a Pi</strong> shows a one-line command:</p>
+<pre><code>curl -fsSL &#x27;http://&lt;hub&gt;:8750/client/install.sh?t=&lt;token&gt;&#x27; | sudo sh</code></pre>
+<p>Run it on the new Pi (or use the SSH lines it builds for your PC) and the Pi appears within about 10 seconds. On any client, <code>sudo pipulse</code> opens a small menu: status, test, pair, update, log, restart, uninstall.</p>
+<div class="note" role="note">
+<strong>Don't port-forward it</strong>
+<p>Open the dashboard through Caddy for HTTPS, and use your router's VPN from outside.</p>
+</div>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions</h2>
+    <details><summary>Is PiPulse free?</summary><p>Yes. Free and open source under the MIT licence.</p></details>
+<details><summary>Do I need Docker, pip or a cloud account?</summary><p>No. Hub and client are standard-library Python 3, which Raspberry Pi OS Lite already has.</p></details>
+<details><summary>How many Pis is it for?</summary><p>A handful: a small home fleet. It isn't meant to replace Prometheus.</p></details>
+<details><summary>Does a limit change the program?</summary><p>No. It's a systemd setting on the service, applied straight away and kept across reboots. Removing the limit clears it.</p></details>
+<details><summary>How do I restore a backup?</summary><code>sudo pipulse-hub restore &lt;file&gt;</code> on the hub Pi. Current data is moved aside, not deleted.</details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/pipulse/issues">GitHub</a>.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>PiPulse · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/pipulse">Source code</a>
+    <a href="https://github.com/AxialForge/pipulse/blob/main/docs/HOW-IT-WORKS.md">How it works</a>
+    <a href="https://github.com/AxialForge/pipulse/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/pipulse/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>

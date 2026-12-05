@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiPulse releases and versions</title>
+<meta name="description" content="Every version of PiPulse, what changed, and which file to download.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">PiPulse</a>
+    <nav aria-label="Site">
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#install">Install</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/AxialForge/pipulse">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in">
+    <span class="tag">Releases</span>
+    <h1>Versions of PiPulse</h1>
+    <p class="lede">What changed in each version, and which file to download.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/AxialForge/pipulse/releases/latest">Download the latest (0.5.0)</a>
+      <a class="btn line" href="https://github.com/AxialForge/pipulse/releases">All files on GitHub</a>
+    </div>
+
+    <article class="rel" id="v0.5.0">
+      <header>
+        <h2>PiPulse 0.5.0</h2>
+        <span class="pill">Latest</span>
+        <span class="mute small">26 September 2026</span>
+      </header>
+      <p>The dashboard is now a Bracket app: the same look, sign-in and security model as MediaLedger and
+Linewatch, and plain-English definitions for every term.</p>
+<h3>Added</h3>
+<ul>
+<li><strong>Bracket's look and layout</strong>: the sidebar, stat tiles with coloured edges, cards, tables,
+  modals and the eight colour themes (Settings → Appearance), from the vendored Bracket kit 0.2.0
+  (<code>kit/</code>, upgraded with <code>node tools/kit-upgrade.js</code>).</li>
+<li><strong>Pis page</strong>: a row of tiles per Pi (health, CPU, memory, temperature, disk, link) that
+  refreshes every 5 seconds.</li>
+<li><strong>Pi detail page</strong>: laid out like Bracket's System page. Tiles for throttling, the filesystem,
+  disk writes, OS updates, network and processes, then Overview, History, Services, Processes and
+  Events tabs, with sortable, filterable tables and a Limit window.</li>
+<li><strong>Definitions</strong>: every Pi and PiPulse term (load average, swap, throttling, CPU cap, token,
+  archive, …) has a dotted underline. Hovering shows a one-line meaning, and clicking opens a panel
+  with the full explanation, what healthy looks like, what to do if it isn't, and related terms.</li>
+<li><strong>Accounts</strong>: admin and standard users, sessions per browser, sign-in lockout, LAN-only access,
+  optional guest view, an audit log, and the password asked again for reboot, shutdown, forgetting
+  a Pi, settings changes and hub updates. All on the new Security page.</li>
+<li><strong>Home Assistant status URL</strong> (Settings): read-only fleet JSON for REST sensors.</li>
+<li>The hub installer offers to create the admin account. Otherwise the first visit to the
+  dashboard does.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>PiPulse 0.4's dashboard password becomes the <strong>admin</strong> account, so sign in with the username
+  <code>admin</code> and the same password.</li>
+<li><code>pipulse-hub set-password</code> sets the admin password and restarts the hub.</li>
+<li>The dashboard's API is the Bracket contract (<code>POST /api/&lt;channel&gt;</code>), served by <code>hub/web.py</code>, a
+  standard-library port of Bracket's Python adapter. The encrypted client link is unchanged.</li>
+</ul>
+<h3>Install the hub on a Raspberry Pi</h3>
+<pre><code>curl -fsSL https://github.com/AxialForge/pipulse/releases/download/v0.5.0/install-hub.sh | sudo sh
+</code></pre>
+<p>Then open the address it prints, create a password, and add more Pis from <strong>+ Add a Pi</strong>.</p>
+      <h3>Files</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.5.0/install-hub.sh">install-hub.sh</a></td><td>Install script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.5.0/pipulse-client.py">pipulse-client.py</a></td><td>Python script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.5.0/pipulse-hub.tar.gz">pipulse-hub.tar.gz</a></td><td>Server package for Linux / Raspberry Pi.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.5.0/SHA256SUMS">SHA256SUMS</a></td><td>Checksums, to confirm your download wasn't changed.</td></tr>
+</tbody></table></div>
+    </article>
+
+    <article class="rel" id="v0.4.2">
+      <header>
+        <h2>PiPulse 0.4.2</h2>
+        
+        <span class="mute small">26 September 2026</span>
+      </header>
+      <h3>Fixed</h3>
+<ul>
+<li>A NAS job that failed (for example because the share wasn't mounted yet on the
+  first start) counted as done, so the mirror and archive waited a full hour to try
+  again. Failed jobs now retry after 10 minutes.</li>
+<li>The nightly backup ran only during its exact hour, so a hub that was off (or a NAS
+  that was asleep) then skipped the whole day. It now runs once a day any time from
+  that hour on, which also means a new install makes its first backup right away.</li>
+</ul>
+<h3>Install the hub on a Raspberry Pi</h3>
+<pre><code>curl -fsSL https://github.com/AxialForge/pipulse/releases/download/v0.4.2/install-hub.sh | sudo sh
+</code></pre>
+<p>Then open the address it prints, create a password, and add more Pis from <strong>+ Add a Pi</strong>.</p>
+      <h3>Files</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.2/install-hub.sh">install-hub.sh</a></td><td>Install script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.2/pipulse-client.py">pipulse-client.py</a></td><td>Python script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.2/pipulse-hub.tar.gz">pipulse-hub.tar.gz</a></td><td>Server package for Linux / Raspberry Pi.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.2/SHA256SUMS">SHA256SUMS</a></td><td>Checksums, to confirm your download wasn't changed.</td></tr>
+</tbody></table></div>
+    </article>
+
+    <article class="rel" id="v0.4.1">
+      <header>
+        <h2>PiPulse 0.4.1</h2>
+        
+        <span class="mute small">26 September 2026</span>
+      </header>
+      <h3>Fixed</h3>
+<ul>
+<li>NAS setup took whatever was typed at the share prompt, so a username there
+  became a broken fstab entry ("mount.cifs: bad UNC"). It now only accepts a
+  <code>//server/share</code> address, and says to press Enter for the default. A bad
+  entry saved by 0.4.0 is asked for again instead of reused.</li>
+<li>A failed NAS step no longer ends the hub install early. The hub works without
+  it, and the summary with the dashboard address is still printed.</li>
+</ul>
+<h3>Install the hub on a Raspberry Pi</h3>
+<pre><code>curl -fsSL https://github.com/AxialForge/pipulse/releases/download/v0.4.1/install-hub.sh | sudo sh
+</code></pre>
+<p>Then open the address it prints, create a password, and add more Pis from <strong>+ Add a Pi</strong>.</p>
+      <h3>Files</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.1/install-hub.sh">install-hub.sh</a></td><td>Install script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.1/pipulse-client.py">pipulse-client.py</a></td><td>Python script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.1/pipulse-hub.tar.gz">pipulse-hub.tar.gz</a></td><td>Server package for Linux / Raspberry Pi.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.1/SHA256SUMS">SHA256SUMS</a></td><td>Checksums, to confirm your download wasn't changed.</td></tr>
+</tbody></table></div>
+    </article>
+
+    <article class="rel" id="v0.4.0">
+      <header>
+        <h2>PiPulse 0.4.0</h2>
+        
+        <span class="mute small">25 September 2026</span>
+      </header>
+      <h3>Added</h3>
+<ul>
+<li><strong>NAS storage.</strong> <code>sudo pipulse-hub nas</code> mounts the NAS share on the hub Pi. Then:</li>
+<li>Every hour the database is mirrored to the NAS (<code>pipulse-live.db</code>).</li>
+<li>Data past the history limits is archived there as daily <code>.csv.gz</code> files instead of deleted, so the NAS keeps everything.</li>
+<li>Every night a backup goes to a backup folder on the NAS: the database plus the hub's certificate and key, keeping the last 30.</li>
+<li><code>sudo pipulse-hub restore &lt;file&gt;</code> puts a backup back, and clients keep working.</li>
+<li>Nothing is written unless the share is really mounted, so a dropped mount can't fill the SD card.</li>
+<li><strong>Updater.</strong> The hub checks GitHub daily. <strong>Update hub</strong> on the new About page installs the new release after checking its SHA256SUMS. <strong>Update all Pis</strong> then updates every client over the encrypted link.</li>
+<li><strong>About page</strong>: version, update status, release notes, the changelog and hub details.</li>
+<li><strong>Add a Pi over SSH</strong>: a second tab builds <code>ssh -t user@pi "…"</code> lines for one or more Pis, to paste into your PC's terminal.</li>
+<li><strong><code>sudo pipulse</code> on every client Pi</strong>: a menu to see status, test the connection, pair with a hub (check the certificate fingerprint), update, view the log, restart or uninstall.</li>
+<li><strong>Service watchdog</strong>: watch any service per Pi, get an alert if it stops, and optionally auto-restart it (at most 3 times an hour).</li>
+<li><strong>Remote reboot and shutdown</strong>, and <strong>OS updates</strong>: see waiting apt updates (with the security count) and install them from the dashboard. They run in their own systemd unit, outside the client's CPU and memory cap.</li>
+<li><strong>Health</strong>: disk-write rate and total since boot (SD wear), a read-only root filesystem alert, reboot detection ("rebooted, not from PiPulse"), and link latency to the hub. New History charts for disk writes and latency.</li>
+<li><strong>Guard rules</strong>: "if a service stays above X for Y minutes, cap it at Z", for all Pis or one. They never touch SSH, systemd's core services or PiPulse itself.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The hub tarball is byte-for-byte reproducible, so its checksum can be published and verified.</li>
+</ul>
+<h3>Install the hub on a Raspberry Pi</h3>
+<pre><code>curl -fsSL https://github.com/AxialForge/pipulse/releases/download/v0.4.0/install-hub.sh | sudo sh
+</code></pre>
+<p>Then open the address it prints, create a password, and add more Pis from <strong>+ Add a Pi</strong>.</p>
+      <h3>Files</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.0/install-hub.sh">install-hub.sh</a></td><td>Install script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.0/pipulse-client.py">pipulse-client.py</a></td><td>Python script.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.0/pipulse-hub.tar.gz">pipulse-hub.tar.gz</a></td><td>Server package for Linux / Raspberry Pi.</td></tr>
+<tr><td><a href="https://github.com/AxialForge/pipulse/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a></td><td>Checksums, to confirm your download wasn't changed.</td></tr>
+</tbody></table></div>
+    </article>
+
+    <section>
+      <h2 style="margin-top:1.4em">Updating</h2>
+      <p>The hub checks GitHub daily. <strong>About → Update hub</strong> installs a new release after checking it against the release's SHA256SUMS, then <strong>Update all Pis</strong> brings the clients along.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>PiPulse · MIT licence · © 2026 AxialForge</span>
+    <a href="./">Home</a>
+    <a href="https://github.com/AxialForge/pipulse">Source code</a>
+    <a href="https://github.com/AxialForge/pipulse/blob/main/docs/HOW-IT-WORKS.md">How it works</a>
+    <a href="https://github.com/AxialForge/pipulse/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/pipulse/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
